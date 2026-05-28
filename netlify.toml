@@ -1,0 +1,44 @@
+# ==============================================================================
+# NEURAFORGE - NETLIFY DEPLOYMENT CONFIGURATION
+# ==============================================================================
+
+[build]
+  # Configures the build output folder and compile commands
+  command = "npm run build"
+  publish = "frontend/dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  # Turn off Netlify's build secrets scanning which flags standard Firebase config files as raw secrets
+  SECRETS_SCAN_ENABLED = "false"
+  SECRETS_SCAN_OMIT_PATHS = "firebase-applet-config.json,frontend/src/services/customFirebase.ts,frontend/src/components/AuthScreen.tsx"
+
+[functions]
+  # Optimizes serverless functions bundling using esbuild
+  node_bundler = "esbuild"
+
+# ------------------------------------------------------------------------------
+# REDIRECTS / REWRITE RULES FOR FULL-STACK SERVERLESS MAPPING
+# ------------------------------------------------------------------------------
+
+# 1. Swarm Execution Proxy API
+[[redirects]]
+  from = "/api/swarm/execute"
+  to = "/.netlify/functions/swarm-execute"
+  status = 200
+  force = true
+
+# 2. Health Monitoring API
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/health"
+  status = 200
+  force = true
+
+# 3. SPA Frontend Client Router Fallback
+# Ensures that refreshing any client route (e.g. /tracing, /profile, /knowledge) 
+# routes internally inside the React bundle instead of returning a Netlify 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

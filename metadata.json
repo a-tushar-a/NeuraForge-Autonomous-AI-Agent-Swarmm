@@ -1,0 +1,6 @@
+{
+  "name": "NeuraForge: Autonomous AI Agent Swarm",
+  "description": "An autonomous AI agent swarm powered by Gemini that plans, researches, analyzes, and critiques solutions to complex user problems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

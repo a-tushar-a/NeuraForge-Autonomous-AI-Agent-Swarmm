@@ -1,0 +1,39 @@
+# ==============================================================================
+# NEURAFORGE - SUBDIRECTORY NETLIFY DEPLOYMENT CONFIGURATION
+# (Used when Netlify Base Directory is set to "frontend" in the Netlify UI)
+# ==============================================================================
+
+[build]
+  # Navigate up to the root to install full dependencies and compile Vite assets
+  command = "cd .. && npm install && npm run build"
+  publish = "dist"
+  functions = "../netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# ------------------------------------------------------------------------------
+# REDIRECTS / REWRITE RULES FOR FULL-STACK SERVERLESS MAPPING
+# ------------------------------------------------------------------------------
+
+# 1. Swarm Execution Proxy API
+[[redirects]]
+  from = "/api/swarm/execute"
+  to = "/.netlify/functions/swarm-execute"
+  status = 200
+  force = true
+
+# 2. Health Monitoring API
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/health"
+  status = 200
+  force = true
+
+# 3. SPA Frontend Client Router Fallback
+# Ensures that refreshing any client route (e.g. /tracing, /profile, /knowledge) 
+# routes internally inside the React bundle instead of returning a Netlify 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
